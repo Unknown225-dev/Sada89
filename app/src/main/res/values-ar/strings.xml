@@ -1,0 +1,168 @@
+<resources>
+    <string name="app_name">صدى</string>
+    <string name="app_subtitle">مسجّل صوت احترافي</string>
+
+    <!-- Navigation -->
+    <string name="nav_record">التسجيل</string>
+    <string name="nav_library">الملفات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Record Screen -->
+    <string name="record_ready">جاهز للتسجيل</string>
+    <string name="record_active">جارٍ التسجيل</string>
+    <string name="record_paused">متوقف مؤقتاً</string>
+    <string name="record_saving">جارٍ حفظ التسجيل…</string>
+    <string name="record_saved_toast">تم الحفظ: %1$s</string>
+    <string name="record_start_cd">بدء التسجيل</string>
+    <string name="record_stop_cd">إيقاف وحفظ التسجيل</string>
+    <string name="record_pause">إيقاف مؤقت</string>
+    <string name="record_resume">استئناف</string>
+    <string name="record_bookmark">علامة زمنية</string>
+    <string name="record_discard">إلغاء</string>
+    <string name="record_bookmark_added">تمت إضافة علامة عند %1$s</string>
+    <string name="record_discard_title">إلغاء التسجيل الحالي؟</string>
+    <string name="record_discard_message">لم يتم حفظ هذا التسجيل بعد. سيؤدي الإلغاء إلى حذف الصوت الملتقط في هذه الجلسة نهائياً.</string>
+    <string name="record_discard_confirm">إلغاء وحذف</string>
+    <string name="record_keep">متابعة التسجيل</string>
+    <string name="record_storage_remaining">متاح %1$s</string>
+    <string name="record_storage_low_warning">المساحة المتبقية منخفضة (%1$s). يُنصح بتفريغ مساحة أو تغيير موقع التخزين.</string>
+    <string name="record_storage_critical_warning">المساحة منخفضة جداً (%1$s). قد يتوقف التسجيل بشكل مفاجئ.</string>
+    <string name="record_format_chip">%1$s · %2$s ك.هرتز · %3$s</string>
+    <string name="record_mono">أحادي</string>
+    <string name="record_stereo">ستيريو</string>
+    <string name="record_markers_count">%1$d علامات</string>
+    <string name="record_error_prefix">خطأ في التسجيل: %1$s</string>
+    <string name="record_opus_fallback_note">صيغة OPUS تتطلب أندرويد 10 فأحدث؛ تم استخدام M4A/AAC تلقائياً.</string>
+    <string name="record_folder_picker">حفظ في مجلد</string>
+
+    <!-- Permission Rationale -->
+    <string name="perm_mic_title">السماح بالوصول إلى الميكروفون</string>
+    <string name="perm_mic_body">يحتاج تطبيق صدى إلى صلاحية الميكروفون لالتقاط الصوت بجودة عالية وعرض الموجة الصوتية الحية ومواصلة التسجيل في الخلفية.</string>
+    <string name="perm_mic_grant">منح الصلاحية</string>
+    <string name="perm_mic_not_now">ليس الآن</string>
+    <string name="perm_mic_denied_hint">تم رفض صلاحية الميكروفون. فعّلها من إعدادات الجهاز لبدء التسجيل.</string>
+    <string name="perm_open_settings">فتح الإعدادات</string>
+
+    <!-- Foreground Notification -->
+    <string name="notif_channel_name">التسجيل النشط</string>
+    <string name="notif_channel_desc">يعرض حالة التسجيل المباشرة وأزرار التحكم أثناء العمل في الخلفية.</string>
+    <string name="notif_recording_title">جارٍ تسجيل الصوت</string>
+    <string name="notif_paused_title">تم إيقاف التسجيل مؤقتاً</string>
+    <string name="notif_action_pause">إيقاف مؤقت</string>
+    <string name="notif_action_resume">استئناف</string>
+    <string name="notif_action_bookmark">علامة</string>
+    <string name="notif_action_stop">إنهاء</string>
+
+    <!-- Library Screen -->
+    <string name="library_title">التسجيلات</string>
+    <string name="library_trash_title">سلة المحذوفات</string>
+    <string name="library_search_hint">ابحث في التسجيلات أو المجلدات…</string>
+    <string name="library_filter_all">الكل</string>
+    <string name="library_filter_trash">المحذوفات</string>
+    <string name="library_sort_newest">الأحدث</string>
+    <string name="library_sort_oldest">الأقدم</string>
+    <string name="library_sort_longest">الأطول</string>
+    <string name="library_sort_largest">الأكبر حجماً</string>
+    <string name="library_empty_title">لا توجد تسجيلات بعد</string>
+    <string name="library_empty_subtitle">اضغط على تبويب التسجيل بالأسفل لبدء أول مذكرة صوتية أو محاضرة أو جلسة.</string>
+    <string name="library_trash_empty_title">سلة المحذوفات فارغة</string>
+    <string name="library_trash_empty_subtitle">تبقى التسجيلات المحذوفة هنا لمدة 30 يوماً قبل الحذف النهائي.</string>
+    <string name="library_no_results">لم يتم العثور على تسجيلات مطابقة</string>
+    <string name="library_new_folder">مجلد جديد</string>
+    <string name="library_folder_name_hint">اسم المجلد</string>
+    <string name="library_folder_default">الافتراضي</string>
+    <string name="library_export_zip">تصدير ZIP</string>
+    <string name="library_export_zip_success">ملف ZIP جاهز للمشاركة (%1$d ملفات)</string>
+    <string name="library_export_zip_empty">لا توجد تسجيلات للتصدير.</string>
+    <string name="library_export_zip_failed">فشل تصدير ZIP: %1$s</string>
+    <string name="library_rename">إعادة تسمية</string>
+    <string name="library_move_folder">نقل إلى مجلد</string>
+    <string name="library_share">مشاركة</string>
+    <string name="library_delete">نقل إلى السلة</string>
+    <string name="library_restore">استعادة</string>
+    <string name="library_delete_permanently">حذف نهائي</string>
+    <string name="library_empty_trash">إفراغ السلة</string>
+    <string name="library_empty_trash_confirm_title">إفراغ سلة المحذوفات؟</string>
+    <string name="library_empty_trash_confirm_body">سيتم حذف جميع التسجيلات الموجودة في السلة نهائياً من التخزين ولا يمكن التراجع عن ذلك.</string>
+    <string name="library_delete_perm_title">حذف التسجيل نهائياً؟</string>
+    <string name="library_delete_perm_body">سيتم حذف \"%1$s\" نهائياً من ذاكرة الجهاز.</string>
+    <string name="library_moved_to_trash">تم النقل إلى سلة المحذوفات</string>
+    <string name="library_undo">تراجع</string>
+    <string name="library_rename_title">إعادة تسمية التسجيل</string>
+    <string name="library_rename_hint">عنوان التسجيل</string>
+    <string name="library_markers_label">العلامات الزمنية</string>
+    <string name="library_marker_default">علامة %1$d</string>
+    <string name="library_storage_missing">الملف الصوتي غير موجود</string>
+    <string name="library_trash_badge">%1$d في السلة</string>
+    <string name="library_select_mode">تحديد</string>
+    <string name="library_cancel">إلغاء</string>
+    <string name="library_save">حفظ</string>
+    <string name="library_create">إنشاء</string>
+    <string name="library_confirm">تأكيد</string>
+    <string name="library_close">إغلاق</string>
+    <string name="library_play_cd">تشغيل التسجيل</string>
+    <string name="library_pause_cd">إيقاف التشغيل مؤقتاً</string>
+    <string name="library_more_cd">خيارات إضافية</string>
+    <string name="library_clear_search_cd">مسح البحث</string>
+    <string name="library_selected_count">تم تحديد %1$d</string>
+    <string name="library_export_selected">تصدير المحدد</string>
+    <string name="library_trash_selected">حذف المحدد</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_audio">صيغة وجودة الصوت</string>
+    <string name="settings_section_storage">التخزين وإدارة الملفات</string>
+    <string name="settings_section_naming">تسمية الملفات</string>
+    <string name="settings_section_appearance">المظهر واللغة</string>
+    <string name="settings_section_backup">النسخ الاحتياطي والمزامنة</string>
+
+    <string name="settings_format">صيغة التسجيل</string>
+    <string name="settings_format_m4a">M4A / AAC (متوازن - افتراضي)</string>
+    <string name="settings_format_wav">WAV (جودة خام غير مضغوطة)</string>
+    <string name="settings_format_opus">OGG / OPUS (حجم صغير)</string>
+    <string name="settings_sample_rate">معدل العينات (Sample Rate)</string>
+    <string name="settings_bitrate">معدل البت (Bitrate)</string>
+    <string name="settings_channels">القنوات الصوتية</string>
+    <string name="settings_bitrate_na_wav">صوت PCM خام (يُحدَّد تلقائياً بمعدل العينات والقنوات)</string>
+
+    <string name="settings_storage_location">موقع التخزين</string>
+    <string name="settings_storage_internal">التخزين الداخلي للتطبيق</string>
+    <string name="settings_storage_internal_desc">خاص وآمن وأسرع دون أذونات إضافية</string>
+    <string name="settings_storage_saf">مجلد مخصص (SAF)</string>
+    <string name="settings_storage_saf_desc">اختيار أي مجلد في الذاكرة المشتركة عبر إطار الوصول للتخزين</string>
+    <string name="settings_storage_sd">بطاقة SD / التخزين الخارجي</string>
+    <string name="settings_storage_sd_desc">البطاقة الخارجية إن توفرت أو مجلد التطبيق الخارجي</string>
+    <string name="settings_storage_sd_unavailable">لا توجد بطاقة SD قابلة للإزالة؛ تم استخدام التخزين الخارجي للتطبيق.</string>
+    <string name="settings_storage_pick_folder">اختيار مجلد</string>
+    <string name="settings_storage_folder_selected">المجلد: %1$s</string>
+    <string name="settings_storage_summary">مستخدم للتسجيلات %1$s · متاح %2$s</string>
+
+    <string name="settings_naming_pattern">نمط التسمية التلقائية</string>
+    <string name="settings_naming_prefix">بادئة مخصصة</string>
+    <string name="settings_naming_prefix_hint">مثال: Sada أو ملاحظة</string>
+    <string name="settings_naming_preview">معاينة: %1$s</string>
+    <string name="settings_naming_datetime">التاريخ والوقت (YYYY-MM-DD_HH-mm)</string>
+    <string name="settings_naming_prefix_date">بادئة + تاريخ (Prefix_YYYY-MM-DD_HH-mm)</string>
+    <string name="settings_naming_counter">ترقيم متسلسل (Prefix_0001)</string>
+
+    <string name="settings_theme">الوضع اللوني</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية (Material You)</string>
+    <string name="settings_dynamic_color_desc">تكييف ألوان التطبيق مع خلفية النظام على أندرويد 12+</string>
+    <string name="settings_haptics">التغذية اللمسية</string>
+    <string name="settings_haptics_desc">اهتزازات لطيفة عند بدء التسجيل وإضافة العلامات</string>
+    <string name="settings_language">لغة الواجهة</string>
+    <string name="settings_lang_system">تلقائي</string>
+    <string name="settings_lang_ar">العربية</string>
+    <string name="settings_lang_en">English</string>
+
+    <string name="settings_export_all_zip">تصدير جميع التسجيلات كملف ZIP</string>
+    <string name="settings_export_all_zip_desc">إنشاء أرشيف محمول ومشاركته أو حفظه في أي مكان</string>
+    <string name="settings_cloud_sync_title">مزامنة Google Drive</string>
+    <string name="settings_cloud_sync_desc">جاهز للربط السحابي المستقبلي عبر OAuth. استخدم تصدير ZIP للنسخ الاحتياطي حالياً.</string>
+    <string name="settings_cloud_sync_badge">قريباً</string>
+    <string name="settings_trash_retention">حذف سلة المحذوفات تلقائياً بعد 30 يوماً</string>
+    <string name="settings_architecture_info">متوافق مع Scoped Storage · خدمة أمامية للميكروفون · فهرسة Room</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Sada",
+  "description": "Professional bilingual (Arabic & English) Material 3 voice recorder with real-time waveform, multi-format capture (M4A, WAV, OGG/OPUS), SAF storage management, folders, bookmarks, and ZIP export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,168 @@
+<resources>
+    <string name="app_name">Sada</string>
+    <string name="app_subtitle">Studio Voice Recorder</string>
+
+    <!-- Navigation -->
+    <string name="nav_record">Record</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Record Screen -->
+    <string name="record_ready">Ready to record</string>
+    <string name="record_active">Recording</string>
+    <string name="record_paused">Paused</string>
+    <string name="record_saving">Saving recording…</string>
+    <string name="record_saved_toast">Saved: %1$s</string>
+    <string name="record_start_cd">Start recording</string>
+    <string name="record_stop_cd">Stop and save recording</string>
+    <string name="record_pause">Pause</string>
+    <string name="record_resume">Resume</string>
+    <string name="record_bookmark">Marker</string>
+    <string name="record_discard">Discard</string>
+    <string name="record_bookmark_added">Marker added at %1$s</string>
+    <string name="record_discard_title">Discard recording?</string>
+    <string name="record_discard_message">This recording has not been saved yet. Discarding will permanently remove the audio captured in this session.</string>
+    <string name="record_discard_confirm">Discard</string>
+    <string name="record_keep">Keep recording</string>
+    <string name="record_storage_remaining">%1$s free</string>
+    <string name="record_storage_low_warning">Low storage space (%1$s left). Free up space or switch storage location.</string>
+    <string name="record_storage_critical_warning">Storage critically low (%1$s). Recording may stop unexpectedly.</string>
+    <string name="record_format_chip">%1$s · %2$s kHz · %3$s</string>
+    <string name="record_mono">Mono</string>
+    <string name="record_stereo">Stereo</string>
+    <string name="record_markers_count">%1$d markers</string>
+    <string name="record_error_prefix">Recording error: %1$s</string>
+    <string name="record_opus_fallback_note">OPUS requires Android 10+; using M4A/AAC on this device.</string>
+    <string name="record_folder_picker">Save to folder</string>
+
+    <!-- Permission Rationale -->
+    <string name="perm_mic_title">Microphone access needed</string>
+    <string name="perm_mic_body">Sada needs access to your microphone to capture high-resolution audio, display the live waveform, and continue recording in the background.</string>
+    <string name="perm_mic_grant">Allow microphone</string>
+    <string name="perm_mic_not_now">Not now</string>
+    <string name="perm_mic_denied_hint">Microphone permission was denied. Enable it in Settings to start recording.</string>
+    <string name="perm_open_settings">Open Settings</string>
+
+    <!-- Foreground Notification -->
+    <string name="notif_channel_name">Active Recording</string>
+    <string name="notif_channel_desc">Shows live status and controls while Sada records in the background.</string>
+    <string name="notif_recording_title">Recording in progress</string>
+    <string name="notif_paused_title">Recording paused</string>
+    <string name="notif_action_pause">Pause</string>
+    <string name="notif_action_resume">Resume</string>
+    <string name="notif_action_bookmark">Marker</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <!-- Library Screen -->
+    <string name="library_title">Recordings</string>
+    <string name="library_trash_title">Trash</string>
+    <string name="library_search_hint">Search recordings or folders…</string>
+    <string name="library_filter_all">All</string>
+    <string name="library_filter_trash">Trash</string>
+    <string name="library_sort_newest">Newest</string>
+    <string name="library_sort_oldest">Oldest</string>
+    <string name="library_sort_longest">Longest</string>
+    <string name="library_sort_largest">Largest</string>
+    <string name="library_empty_title">No recordings yet</string>
+    <string name="library_empty_subtitle">Tap Record below to capture your first voice note, lecture, or studio session.</string>
+    <string name="library_trash_empty_title">Trash is empty</string>
+    <string name="library_trash_empty_subtitle">Deleted recordings stay here for 30 days before permanent removal.</string>
+    <string name="library_no_results">No matching recordings found</string>
+    <string name="library_new_folder">New folder</string>
+    <string name="library_folder_name_hint">Folder name</string>
+    <string name="library_folder_default">Default</string>
+    <string name="library_export_zip">Export ZIP</string>
+    <string name="library_export_zip_success">ZIP archive ready to share (%1$d files)</string>
+    <string name="library_export_zip_empty">No recordings available to export.</string>
+    <string name="library_export_zip_failed">ZIP export failed: %1$s</string>
+    <string name="library_rename">Rename</string>
+    <string name="library_move_folder">Move to folder</string>
+    <string name="library_share">Share</string>
+    <string name="library_delete">Move to trash</string>
+    <string name="library_restore">Restore</string>
+    <string name="library_delete_permanently">Delete permanently</string>
+    <string name="library_empty_trash">Empty trash</string>
+    <string name="library_empty_trash_confirm_title">Empty trash?</string>
+    <string name="library_empty_trash_confirm_body">All recordings in trash will be permanently deleted from storage. This cannot be undone.</string>
+    <string name="library_delete_perm_title">Delete permanently?</string>
+    <string name="library_delete_perm_body">\"%1$s\" will be permanently removed from your device storage.</string>
+    <string name="library_moved_to_trash">Moved to trash</string>
+    <string name="library_undo">Undo</string>
+    <string name="library_rename_title">Rename recording</string>
+    <string name="library_rename_hint">Recording title</string>
+    <string name="library_markers_label">Markers</string>
+    <string name="library_marker_default">Marker %1$d</string>
+    <string name="library_storage_missing">Audio file not found</string>
+    <string name="library_trash_badge">%1$d in trash</string>
+    <string name="library_select_mode">Select</string>
+    <string name="library_cancel">Cancel</string>
+    <string name="library_save">Save</string>
+    <string name="library_create">Create</string>
+    <string name="library_confirm">Confirm</string>
+    <string name="library_close">Close</string>
+    <string name="library_play_cd">Play recording</string>
+    <string name="library_pause_cd">Pause playback</string>
+    <string name="library_more_cd">More options</string>
+    <string name="library_clear_search_cd">Clear search</string>
+    <string name="library_selected_count">%1$d selected</string>
+    <string name="library_export_selected">Export selected</string>
+    <string name="library_trash_selected">Delete selected</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_audio">Audio Format &amp; Quality</string>
+    <string name="settings_section_storage">Storage &amp; Files</string>
+    <string name="settings_section_naming">File Naming</string>
+    <string name="settings_section_appearance">Appearance &amp; Language</string>
+    <string name="settings_section_backup">Backup &amp; Cloud Sync</string>
+
+    <string name="settings_format">Recording format</string>
+    <string name="settings_format_m4a">M4A / AAC (Balanced)</string>
+    <string name="settings_format_wav">WAV (Uncompressed PCM)</string>
+    <string name="settings_format_opus">OGG / OPUS (Compact)</string>
+    <string name="settings_sample_rate">Sample rate</string>
+    <string name="settings_bitrate">Bitrate</string>
+    <string name="settings_channels">Channels</string>
+    <string name="settings_bitrate_na_wav">Lossless PCM (fixed by sample rate &amp; channels)</string>
+
+    <string name="settings_storage_location">Storage location</string>
+    <string name="settings_storage_internal">App Internal Storage</string>
+    <string name="settings_storage_internal_desc">Private, fastest, zero extra permissions</string>
+    <string name="settings_storage_saf">Custom Folder (SAF)</string>
+    <string name="settings_storage_saf_desc">Pick any shared folder via Android Storage Access Framework</string>
+    <string name="settings_storage_sd">External SD / App External</string>
+    <string name="settings_storage_sd_desc">Removable SD card if available, else app external volume</string>
+    <string name="settings_storage_sd_unavailable">No removable SD card detected; using app external storage.</string>
+    <string name="settings_storage_pick_folder">Choose folder</string>
+    <string name="settings_storage_folder_selected">Folder: %1$s</string>
+    <string name="settings_storage_summary">%1$s used by recordings · %2$s free</string>
+
+    <string name="settings_naming_pattern">Auto-naming template</string>
+    <string name="settings_naming_prefix">Custom prefix</string>
+    <string name="settings_naming_prefix_hint">e.g. Sada or Note</string>
+    <string name="settings_naming_preview">Preview: %1$s</string>
+    <string name="settings_naming_datetime">Date &amp; time (YYYY-MM-DD_HH-mm)</string>
+    <string name="settings_naming_prefix_date">Prefix + Date (Prefix_YYYY-MM-DD_HH-mm)</string>
+    <string name="settings_naming_counter">Sequential (Prefix_0001)</string>
+
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_dynamic_color">Dynamic color (Material You)</string>
+    <string name="settings_dynamic_color_desc">Match accent colors to your wallpaper on Android 12+</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_desc">Subtle vibrations for recording controls and markers</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_system">System</string>
+    <string name="settings_lang_ar">العربية</string>
+    <string name="settings_lang_en">English</string>
+
+    <string name="settings_export_all_zip">Export all recordings as ZIP</string>
+    <string name="settings_export_all_zip_desc">Create a portable archive and share or save anywhere</string>
+    <string name="settings_cloud_sync_title">Google Drive Sync</string>
+    <string name="settings_cloud_sync_desc">Ready for future OAuth integration. Use ZIP Export for manual backup now.</string>
+    <string name="settings_cloud_sync_badge">Coming soon</string>
+    <string name="settings_trash_retention">Auto-clean trash after 30 days</string>
+    <string name="settings_architecture_info">Scoped Storage compliant · Foreground microphone service · Room metadata index</string>
+</resources>
