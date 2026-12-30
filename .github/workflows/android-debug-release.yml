@@ -1,31 +1,28 @@
-name: Android Debug APK Release
+name: Build & Release Debug APK
 
 on:
   push:
+    branches:
+      - main
+      - master
     tags:
       - 'v*'
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'اسم النسخة / Tag (مثال: v1.0.0)'
-        required: true
-        type: string
-        default: 'v1.0.0'
-      prerelease:
-        description: 'تحديد الإصدار كنسخة تجريبية (Pre-release)'
+        description: 'Release tag name (e.g., v1.0.0)'
         required: false
-        type: boolean
-        default: false
+        type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: android-release-${{ github.ref }}
-  cancel-in-progress: false
+  group: android-debug-release-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-release:
+  build-apk:
     name: Build Debug APK & Publish Release
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -36,27 +33,24 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Resolve release tag & APK name
+      - name: Resolve release tag
         id: meta
         env:
           EVENT_NAME: ${{ github.event_name }}
-          INPUT_TAG: ${{ inputs.tag_name }}
+          REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag_name }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_TAG" ]; then
             TAG="$INPUT_TAG"
-          else
+          elif [ "$REF_TYPE" = "tag" ]; then
             TAG="$REF_NAME"
-          fi
-          # تنظيف الاسم من أي مسافات أو رموز غير صالحة لأسماء الملفات
-          SAFE_TAG=$(printf '%s' "$TAG" | tr -cd 'A-Za-z0-9._-')
-          if [ -z "$SAFE_TAG" ]; then
-            echo "::error::Tag name is empty or invalid."
-            exit 1
+          else
+            TAG="v1.0.${RUN_NUMBER}"
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "apk_name=app-debug-${SAFE_TAG}.apk" >> "$GITHUB_OUTPUT"
-          echo "Resolved release tag: $TAG"
+          echo "Release tag: $TAG"
 
       - name: Set up JDK 21 (Temurin)
         uses: actions/setup-java@v4
@@ -73,10 +67,8 @@ jobs:
         run: |
           if [ ! -f debug.keystore ]; then
             if [ -f debug.keystore.base64 ]; then
-              echo "Decoding debug.keystore from debug.keystore.base64..."
               base64 -d debug.keystore.base64 > debug.keystore
             else
-              echo "Generating standard debug.keystore..."
               keytool -genkeypair -v \
                 -keystore debug.keystore \
                 -storepass android \
@@ -95,39 +87,33 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Verify and rename Debug APK
-        id: apk
-        env:
-          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+      - name: Verify app-debug.apk
         run: |
-          SOURCE_APK="app/build/outputs/apk/debug/app-debug.apk"
-          if [ ! -f "$SOURCE_APK" ]; then
-            echo "::error::Expected APK not found at $SOURCE_APK"
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "::error::app-debug.apk was not found at $APK_PATH"
             find app/build/outputs -maxdepth 4 -type f || true
             exit 1
           fi
-          mkdir -p release-assets
-          TARGET_APK="release-assets/${APK_NAME}"
-          cp "$SOURCE_APK" "$TARGET_APK"
-          ls -lh "$TARGET_APK"
-          echo "apk_path=$TARGET_APK" >> "$GITHUB_OUTPUT"
+          ls -lh "$APK_PATH"
 
-      - name: Upload APK as workflow artifact
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.meta.outputs.apk_name }}
-          path: ${{ steps.apk.outputs.apk_path }}
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
-      - name: Create GitHub Release and attach APK
+      - name: Publish GitHub Release with app-debug.apk
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: "Sada89 ${{ steps.meta.outputs.tag }}"
+          make_latest: "true"
           generate_release_notes: true
           draft: false
-          prerelease: ${{ inputs.prerelease || false }}
-          files: ${{ steps.apk.outputs.apk_path }}
+          prerelease: false
+          files: app/build/outputs/apk/debug/app-debug.apk
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
