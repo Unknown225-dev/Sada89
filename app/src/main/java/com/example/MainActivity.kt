@@ -30,9 +30,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.VideoCall
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.VideoCall
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -67,9 +69,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.model.RecordingPhase
+import com.example.reaction.ReactionStage
+import com.example.reaction.ReactionViewModel
 import com.example.ui.SadaEvent
 import com.example.ui.SadaViewModel
 import com.example.ui.screens.LibraryScreen
+import com.example.ui.screens.ReactionScreen
 import com.example.ui.screens.RecordScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.SadaAppTheme
@@ -91,6 +96,13 @@ enum class SadaTab(
         unselectedIcon = Icons.Outlined.Mic,
         testTag = "nav_tab_record"
     ),
+    REACTION(
+        route = "route_reaction",
+        labelRes = R.string.nav_reaction,
+        selectedIcon = Icons.Rounded.VideoCall,
+        unselectedIcon = Icons.Outlined.VideoCall,
+        testTag = "nav_tab_reaction"
+    ),
     LIBRARY(
         route = "route_library",
         labelRes = R.string.nav_library,
@@ -109,6 +121,7 @@ enum class SadaTab(
 
 class MainActivity : ComponentActivity() {
     private val viewModel: SadaViewModel by viewModels()
+    private val reactionViewModel: ReactionViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -140,6 +153,7 @@ class MainActivity : ComponentActivity() {
 
                 SadaRootApp(
                     viewModel = viewModel,
+                    reactionViewModel = reactionViewModel,
                     onLaunchIntent = { intent ->
                         try {
                             startActivity(Intent.createChooser(intent, null))
@@ -160,6 +174,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun SadaRootApp(
     viewModel: SadaViewModel,
+    reactionViewModel: ReactionViewModel,
     onLaunchIntent: (Intent) -> Unit
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -170,6 +185,7 @@ private fun SadaRootApp(
     val trashedCount by viewModel.trashedCount.collectAsStateWithLifecycle()
     val libraryFilter by viewModel.libraryFilter.collectAsStateWithLifecycle()
     val storageInfo by viewModel.storageInfo.collectAsStateWithLifecycle()
+    val reactionState by reactionViewModel.state.collectAsStateWithLifecycle()
 
     val localizedContext = SadaTheme.localeInfo.localizedContext
     val snackbarHostState = remember { SnackbarHostState() }
@@ -255,13 +271,15 @@ private fun SadaRootApp(
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useRail = maxWidth >= 600.dp
+        val isFullScreenStudio = currentTab == SadaTab.REACTION &&
+            (reactionState.stage == ReactionStage.STUDIO || reactionState.stage == ReactionStage.MERGING)
 
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             containerColor = MaterialTheme.colorScheme.background,
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             bottomBar = {
-                if (!useRail) {
+                if (!useRail && !isFullScreenStudio) {
                     NavigationBar(
                         containerColor = MaterialTheme.colorScheme.surface,
                         tonalElevation = 0.dp
@@ -270,7 +288,10 @@ private fun SadaRootApp(
                             val selected = currentTab == tab
                             NavigationBarItem(
                                 selected = selected,
-                                onClick = { currentTab = tab },
+                                onClick = {
+                                    if (tab == SadaTab.REACTION) viewModel.stopPlayback()
+                                    currentTab = tab
+                                },
                                 icon = {
                                     SadaNavIcon(
                                         tab = tab,
@@ -296,7 +317,7 @@ private fun SadaRootApp(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                if (useRail) {
+                if (useRail && !isFullScreenStudio) {
                     NavigationRail(
                         containerColor = MaterialTheme.colorScheme.surface,
                         modifier = Modifier.fillMaxHeight()
@@ -306,7 +327,10 @@ private fun SadaRootApp(
                             val selected = currentTab == tab
                             NavigationRailItem(
                                 selected = selected,
-                                onClick = { currentTab = tab },
+                                onClick = {
+                                    if (tab == SadaTab.REACTION) viewModel.stopPlayback()
+                                    currentTab = tab
+                                },
                                 icon = {
                                     SadaNavIcon(
                                         tab = tab,
@@ -358,6 +382,14 @@ private fun SadaRootApp(
                                 },
                                 onSelectFolder = viewModel::selectRecordingFolder,
                                 onClearError = viewModel::clearRecordingError
+                            )
+
+                            SadaTab.REACTION -> ReactionScreen(
+                                viewModel = reactionViewModel,
+                                onShowMessage = { msg ->
+                                    scope.launch { snackbarHostState.showSnackbar(msg) }
+                                },
+                                onLaunchShareIntent = onLaunchIntent
                             )
 
                             SadaTab.LIBRARY -> LibraryScreen(

@@ -1,9 +1,10 @@
 <resources>
-    <string name="app_name">Sada</string>
-    <string name="app_subtitle">Studio Voice Recorder</string>
+    <string name="app_name">mosajel+</string>
+    <string name="app_subtitle">Audio &amp; Reaction Studio</string>
 
     <!-- Navigation -->
     <string name="nav_record">Record</string>
+    <string name="nav_reaction">Reaction</string>
     <string name="nav_library">Library</string>
     <string name="nav_settings">Settings</string>
 
@@ -165,4 +166,64 @@
     <string name="settings_cloud_sync_badge">Coming soon</string>
     <string name="settings_trash_retention">Auto-clean trash after 30 days</string>
     <string name="settings_architecture_info">Scoped Storage compliant · Foreground microphone service · Room metadata index</string>
+
+    <!-- Reaction / Duet Video Studio -->
+    <string name="reaction_title">Reaction Studio</string>
+    <string name="reaction_subtitle">Record your reaction alongside any reference video and export one MP4</string>
+    <string name="reaction_pick_video">Choose reference video</string>
+    <string name="reaction_change_video">Change video</string>
+    <string name="reaction_selected_video">Selected video</string>
+    <string name="reaction_video_duration_note">Duration: %1$s</string>
+    <string name="reaction_max_duration_cap">Max clip length: %1$s (keeps processing smooth)</string>
+    <string name="reaction_layout_title">Composition layout</string>
+    <string name="reaction_layout_split">Split Screen</string>
+    <string name="reaction_layout_split_desc">Top &amp; bottom stack</string>
+    <string name="reaction_layout_pip">PiP Bubble</string>
+    <string name="reaction_layout_pip_desc">Draggable overlay</string>
+    <string name="reaction_layout_side">Side-by-Side</string>
+    <string name="reaction_layout_side_desc">Left &amp; right duet</string>
+    <string name="reaction_pip_shape_title">Bubble shape</string>
+    <string name="reaction_pip_circle">Circle</string>
+    <string name="reaction_pip_rounded">Square</string>
+    <string name="reaction_capture_mode_title">Capture mode</string>
+    <string name="reaction_mode_video_audio">Video + Audio</string>
+    <string name="reaction_mode_audio_only">Audio only</string>
+    <string name="reaction_resolution_title">Export resolution</string>
+    <string name="reaction_res_720p">720p (Fast)</string>
+    <string name="reaction_res_1080p">1080p (HD)</string>
+    <string name="reaction_start_studio">Open Studio</string>
+    <string name="reaction_back_setup">Setup</string>
+    <string name="reaction_ref_volume">Ref volume</string>
+    <string name="reaction_ducking">Auto-duck</string>
+    <string name="reaction_switch_camera_cd">Switch camera</string>
+    <string name="reaction_mute_mic_cd">Mute microphone</string>
+    <string name="reaction_unmute_mic_cd">Unmute microphone</string>
+    <string name="reaction_mic_muted">Muted</string>
+    <string name="reaction_drag_hint">Drag bubble to reposition</string>
+    <string name="reaction_audio_only_badge">Audio reaction mode</string>
+    <string name="reaction_countdown_hint">Get ready…</string>
+    <string name="reaction_recording_label">REC</string>
+    <string name="reaction_paused_label">PAUSED</string>
+    <string name="reaction_limit_reached">Reached max length (%1$s)</string>
+    <string name="reaction_merging_title">Merging reaction video…</string>
+    <string name="reaction_merging_desc">Combining video tracks and mixing audio into MP4</string>
+    <string name="reaction_cancel_merge">Cancel export</string>
+    <string name="reaction_merge_cancelled">Export cancelled</string>
+    <string name="reaction_merge_error">Export failed: %1$s</string>
+    <string name="reaction_review_title">Review &amp; Trim</string>
+    <string name="reaction_trim_title">Trim clip</string>
+    <string name="reaction_trim_range">Start %1$s · End %2$s · Output %3$s</string>
+    <string name="reaction_apply_trim">Apply trim</string>
+    <string name="reaction_save_gallery">Save to Movies</string>
+    <string name="reaction_saved_movies">Saved to Movies/mosajel+</string>
+    <string name="reaction_save_failed">Could not save video: %1$s</string>
+    <string name="reaction_share_video">Share MP4</string>
+    <string name="reaction_new_session">New Reaction</string>
+    <string name="reaction_perm_title">Camera &amp; Microphone needed</string>
+    <string name="reaction_perm_body">mosajel+ needs camera and microphone access to record your reaction beside the reference video.</string>
+    <string name="reaction_perm_audio_body">mosajel+ needs microphone access to record your voice reaction over the reference video.</string>
+    <string name="reaction_perm_allow">Allow access</string>
+    <string name="reaction_perm_denied">Required permissions were denied. Enable them in Settings to record reactions.</string>
+    <string name="reaction_no_video_error">Please choose a reference video first.</string>
+    <string name="reaction_capture_error">Capture error: %1$s</string>
 </resources>

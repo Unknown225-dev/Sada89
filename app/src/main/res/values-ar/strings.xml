@@ -1,9 +1,10 @@
 <resources>
-    <string name="app_name">صدى</string>
-    <string name="app_subtitle">مسجّل صوت احترافي</string>
+    <string name="app_name">mosajel+</string>
+    <string name="app_subtitle">استوديو الصوت والردود</string>
 
     <!-- Navigation -->
     <string name="nav_record">التسجيل</string>
+    <string name="nav_reaction">رد فيديو</string>
     <string name="nav_library">الملفات</string>
     <string name="nav_settings">الإعدادات</string>
 
@@ -165,4 +166,64 @@
     <string name="settings_cloud_sync_badge">قريباً</string>
     <string name="settings_trash_retention">حذف سلة المحذوفات تلقائياً بعد 30 يوماً</string>
     <string name="settings_architecture_info">متوافق مع Scoped Storage · خدمة أمامية للميكروفون · فهرسة Room</string>
+
+    <!-- Reaction / Duet Video Studio -->
+    <string name="reaction_title">الرد والتسجيل على فيديو</string>
+    <string name="reaction_subtitle">شغّل فيديو مرجعياً وسجّل ردك (فيديو + صوت أو صوت فقط) وصدّر النتيجة كملف MP4 واحد</string>
+    <string name="reaction_pick_video">اختر الفيديو المرجعي</string>
+    <string name="reaction_change_video">تغيير الفيديو</string>
+    <string name="reaction_selected_video">الفيديو المحدد</string>
+    <string name="reaction_video_duration_note">المدة: %1$s</string>
+    <string name="reaction_max_duration_cap">الحد الأقصى للمقطع: %1$s (لضمان سلاسة الأداء)</string>
+    <string name="reaction_layout_title">تخطيط الدمج</string>
+    <string name="reaction_layout_split">شاشة مقسومة</string>
+    <string name="reaction_layout_split_desc">علوي / سفلي</string>
+    <string name="reaction_layout_pip">صورة داخل صورة</string>
+    <string name="reaction_layout_pip_desc">فقاعة قابلة للسحب</string>
+    <string name="reaction_layout_side">جنباً إلى جنب</string>
+    <string name="reaction_layout_side_desc">يمين / يسار</string>
+    <string name="reaction_pip_shape_title">شكل الفقاعة</string>
+    <string name="reaction_pip_circle">دائرية</string>
+    <string name="reaction_pip_rounded">مربعة</string>
+    <string name="reaction_capture_mode_title">وضع التسجيل</string>
+    <string name="reaction_mode_video_audio">فيديو + صوت</string>
+    <string name="reaction_mode_audio_only">صوت فقط</string>
+    <string name="reaction_resolution_title">دقة التصدير</string>
+    <string name="reaction_res_720p">720p (سريع)</string>
+    <string name="reaction_res_1080p">1080p (عالية)</string>
+    <string name="reaction_start_studio">بدء الاستوديو</string>
+    <string name="reaction_back_setup">الإعداد</string>
+    <string name="reaction_ref_volume">صوت المرجع</string>
+    <string name="reaction_ducking">خفض تلقائي</string>
+    <string name="reaction_switch_camera_cd">تبديل الكاميرا</string>
+    <string name="reaction_mute_mic_cd">كتم الميكروفون</string>
+    <string name="reaction_unmute_mic_cd">تشغيل الميكروفون</string>
+    <string name="reaction_mic_muted">مكتوم</string>
+    <string name="reaction_drag_hint">اسحب الفقاعة لتحريكها</string>
+    <string name="reaction_audio_only_badge">تسجيل رد صوتي فقط</string>
+    <string name="reaction_countdown_hint">استعد…</string>
+    <string name="reaction_recording_label">تسجيل</string>
+    <string name="reaction_paused_label">مؤقت</string>
+    <string name="reaction_limit_reached">تم بلوغ الحد الأقصى (%1$s)</string>
+    <string name="reaction_merging_title">جارٍ دمج الفيديو…</string>
+    <string name="reaction_merging_desc">يتم الآن دمج المسارين ومزج الصوت لإخراج ملف MP4</string>
+    <string name="reaction_cancel_merge">إلغاء الدمج</string>
+    <string name="reaction_merge_cancelled">تم إلغاء التصدير</string>
+    <string name="reaction_merge_error">فشل الدمج: %1$s</string>
+    <string name="reaction_review_title">المراجعة والقص</string>
+    <string name="reaction_trim_title">قص البداية والنهاية</string>
+    <string name="reaction_trim_range">البداية %1$s · النهاية %2$s · الناتج %3$s</string>
+    <string name="reaction_apply_trim">تطبيق القص</string>
+    <string name="reaction_save_gallery">حفظ في المعرض (Movies)</string>
+    <string name="reaction_saved_movies">تم الحفظ في Movies/mosajel+</string>
+    <string name="reaction_save_failed">تعذّر حفظ الفيديو: %1$s</string>
+    <string name="reaction_share_video">مشاركة MP4</string>
+    <string name="reaction_new_session">جلسة رد جديدة</string>
+    <string name="reaction_perm_title">مطلوب صلاحية الكاميرا والميكروفون</string>
+    <string name="reaction_perm_body">يحتاج تطبيق mosajel+ إلى صلاحيتي الكاميرا والميكروفون لتسجيل ردك بجانب الفيديو المرجعي.</string>
+    <string name="reaction_perm_audio_body">يحتاج تطبيق mosajel+ إلى صلاحية الميكروفون لتسجيل تعليقك الصوتي فوق الفيديو المرجعي.</string>
+    <string name="reaction_perm_allow">منح الصلاحية</string>
+    <string name="reaction_perm_denied">تم رفض الصلاحيات المطلوبة. فعّلها من إعدادات الجهاز لتسجيل الردود.</string>
+    <string name="reaction_no_video_error">يرجى اختيار فيديو مرجعي أولاً.</string>
+    <string name="reaction_capture_error">خطأ في التصوير: %1$s</string>
 </resources>

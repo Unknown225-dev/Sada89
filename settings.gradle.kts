@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Sada"
+rootProject.name = "mosajel+"
 
 include(":app")

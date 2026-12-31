@@ -1,6 +1,6 @@
 {
-  "name": "Sada",
-  "description": "Professional bilingual (Arabic & English) Material 3 voice recorder with real-time waveform, multi-format capture (M4A, WAV, OGG/OPUS), SAF storage management, folders, bookmarks, and ZIP export.",
+  "name": "mosajel+",
+  "description": "Bilingual (Arabic & English) Material 3 audio recorder and Reaction/Duet video studio with live waveform, multi-format audio (M4A, WAV, OGG/OPUS), CameraX capture, Media3 compositing, and Scoped Storage management.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
