@@ -41,14 +41,16 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
 
     fun onReferenceVideoPicked(uri: Uri) {
         viewModelScope.launch {
-            val (name, durationMs) = withContext(Dispatchers.IO) {
+            val meta = withContext(Dispatchers.IO) {
                 extractVideoMetadata(uri)
             }
             _state.update {
                 it.copy(
                     referenceVideoUri = uri,
-                    referenceFileName = name,
-                    referenceDurationMs = durationMs,
+                    referenceFileName = meta.displayName,
+                    referenceDurationMs = meta.durationMs,
+                    referenceWidth = meta.width,
+                    referenceHeight = meta.height,
                     errorMessage = null
                 )
             }
@@ -57,6 +59,10 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
 
     fun setLayout(layout: ReactionLayout) {
         _state.update { it.copy(layout = layout) }
+    }
+
+    fun setAspectRatio(aspectRatio: ReactionAspectRatio) {
+        _state.update { it.copy(aspectRatio = aspectRatio) }
     }
 
     fun setPipShape(shape: PipShape) {
@@ -233,12 +239,15 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
             )
         }
 
+        val (outW, outH) = current.resolvedOutputSize
+
         compositor.mergeReaction(
             referenceVideoUri = refUri,
             recordedReactionFile = recordedFile,
             layout = current.layout,
             captureMode = current.captureMode,
-            resolution = current.resolution,
+            outputWidth = outW,
+            outputHeight = outH,
             pipNormalizedX = current.pipNormalizedX,
             pipNormalizedY = current.pipNormalizedY,
             referenceVolume = current.referenceVolume,
@@ -257,6 +266,8 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
                             stage = ReactionStage.REVIEW,
                             exportedVideoFile = mergedFile,
                             exportedDurationMs = realDuration,
+                            exportedWidth = outW,
+                            exportedHeight = outH,
                             trimStartMs = 0L,
                             trimEndMs = realDuration,
                             mergeProgress = 1f,
@@ -429,7 +440,14 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
         return (now - sessionStartRealtime - accumulatedPausedMs).coerceAtLeast(0L)
     }
 
-    private fun extractVideoMetadata(uri: Uri): Pair<String, Long> {
+    private data class VideoMetadata(
+        val displayName: String,
+        val durationMs: Long,
+        val width: Int,
+        val height: Int
+    )
+
+    private fun extractVideoMetadata(uri: Uri): VideoMetadata {
         val resolver = getApplication<Application>().contentResolver
         var displayName = "reference_video.mp4"
         try {
@@ -443,16 +461,31 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
             }
         } catch (_: Exception) {
         }
-        val durationMs = try {
+        var durationMs = 0L
+        var width = 0
+        var height = 0
+        try {
             val retriever = MediaMetadataRetriever()
             retriever.setDataSource(getApplication(), uri)
-            val raw = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+            durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                ?.toLongOrNull() ?: 0L
+            val rawW = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)
+                ?.toIntOrNull() ?: 0
+            val rawH = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
+                ?.toIntOrNull() ?: 0
+            val rotation = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)
+                ?.toIntOrNull() ?: 0
             retriever.release()
-            raw?.toLongOrNull() ?: 0L
+            if (rotation == 90 || rotation == 270) {
+                width = rawH
+                height = rawW
+            } else {
+                width = rawW
+                height = rawH
+            }
         } catch (_: Exception) {
-            0L
         }
-        return displayName to durationMs
+        return VideoMetadata(displayName, durationMs, width, height)
     }
 
     private fun extractFileDurationMs(file: File): Long {

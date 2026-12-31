@@ -68,7 +68,8 @@ class ReactionCompositor(private val context: Context) {
         recordedReactionFile: File,
         layout: ReactionLayout,
         captureMode: ReactionCaptureMode,
-        resolution: ExportResolution,
+        outputWidth: Int,
+        outputHeight: Int,
         pipNormalizedX: Float,
         pipNormalizedY: Float,
         referenceVolume: Float,
@@ -124,8 +125,8 @@ class ReactionCompositor(private val context: Context) {
                         emptyList(),
                         listOf(
                             Presentation.createForWidthAndHeight(
-                                resolution.width,
-                                resolution.height,
+                                outputWidth,
+                                outputHeight,
                                 Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP
                             )
                         )
@@ -138,7 +139,8 @@ class ReactionCompositor(private val context: Context) {
 
             val compositorSettings = buildVideoCompositorSettings(
                 layout = layout,
-                resolution = resolution,
+                outputWidth = outputWidth,
+                outputHeight = outputHeight,
                 pipNormalizedX = pipNormalizedX,
                 pipNormalizedY = pipNormalizedY
             )
@@ -275,12 +277,13 @@ class ReactionCompositor(private val context: Context) {
 
     private fun buildVideoCompositorSettings(
         layout: ReactionLayout,
-        resolution: ExportResolution,
+        outputWidth: Int,
+        outputHeight: Int,
         pipNormalizedX: Float,
         pipNormalizedY: Float
     ): VideoCompositorSettings {
-        val outWidth = resolution.width
-        val outHeight = resolution.height
+        val outWidth = outputWidth
+        val outHeight = outputHeight
         return object : VideoCompositorSettings {
             override fun getOutputSize(inputSizes: List<Size>): Size = Size(outWidth, outHeight)
 

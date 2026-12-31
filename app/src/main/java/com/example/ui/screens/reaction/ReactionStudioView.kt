@@ -24,6 +24,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -193,7 +194,7 @@ fun ReactionStudioView(
                         it.surfaceProvider = previewView.surfaceProvider
                     }
                     val qualitySelector = QualitySelector.from(
-                        if (state.resolution.height >= 1920) Quality.FHD else Quality.HD
+                        if (state.resolution.shortSide >= 1080) Quality.FHD else Quality.HD
                     )
                     val recorder = Recorder.Builder()
                         .setQualitySelector(qualitySelector)
@@ -264,12 +265,20 @@ fun ReactionStudioView(
             .fillMaxSize()
             .background(Color.Black)
     ) {
-        // Stage area (Split / Side-by-Side / PiP / Audio-Only)
-        BoxWithConstraints(
+        // Stage area (letterboxed to exact selected/auto aspect ratio)
+        Box(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
+                .background(Color.Black),
+            contentAlignment = Alignment.Center
         ) {
+            BoxWithConstraints(
+                modifier = Modifier
+                    .aspectRatio(state.resolvedAspectRatio)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFF0E1216))
+            ) {
             val stageW = constraints.maxWidth.toFloat()
             val stageH = constraints.maxHeight.toFloat()
 
@@ -491,8 +500,19 @@ fun ReactionStudioView(
                     }
                 }
 
-                // Spacer to balance top row
-                Spacer(modifier = Modifier.size(48.dp))
+                // Spacer to balance top row -> replaced with live aspect badge
+                val (outW, outH) = state.resolvedOutputSize
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = Color.Black.copy(alpha = 0.58f)
+                ) {
+                    Text(
+                        text = "${outW}×${outH}",
+                        style = MonoBadgeTextStyle,
+                        color = Color.White.copy(alpha = 0.9f),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
             }
 
             // 3 - 2 - 1 Countdown Overlay
@@ -524,6 +544,7 @@ fun ReactionStudioView(
                         )
                     }
                 }
+            }
             }
         }
 

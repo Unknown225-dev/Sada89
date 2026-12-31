@@ -114,6 +114,7 @@ fun ReactionScreen(
             state = state,
             onPickVideo = { videoPickerLauncher.launch(arrayOf("video/*")) },
             onSelectLayout = viewModel::setLayout,
+            onSelectAspectRatio = viewModel::setAspectRatio,
             onSelectPipShape = viewModel::setPipShape,
             onSelectCaptureMode = viewModel::setCaptureMode,
             onSelectResolution = viewModel::setResolution,

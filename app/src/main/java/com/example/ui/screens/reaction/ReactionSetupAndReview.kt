@@ -69,6 +69,7 @@ import androidx.media3.ui.PlayerView
 import com.example.R
 import com.example.reaction.ExportResolution
 import com.example.reaction.PipShape
+import com.example.reaction.ReactionAspectRatio
 import com.example.reaction.ReactionCaptureMode
 import com.example.reaction.ReactionLayout
 import com.example.reaction.ReactionUiState
@@ -82,6 +83,7 @@ fun ReactionSetupView(
     state: ReactionUiState,
     onPickVideo: () -> Unit,
     onSelectLayout: (ReactionLayout) -> Unit,
+    onSelectAspectRatio: (ReactionAspectRatio) -> Unit,
     onSelectPipShape: (PipShape) -> Unit,
     onSelectCaptureMode: (ReactionCaptureMode) -> Unit,
     onSelectResolution: (ExportResolution) -> Unit,
@@ -178,16 +180,24 @@ fun ReactionSetupView(
                             )
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = if (hasVideo && state.referenceDurationMs > 0L) {
-                                    stringResource(
-                                        R.string.reaction_video_duration_note,
-                                        FormatUtils.formatDurationShort(state.referenceDurationMs)
-                                    )
-                                } else {
-                                    stringResource(
-                                        R.string.reaction_max_duration_cap,
-                                        FormatUtils.formatDurationShort(state.maxDurationMs)
-                                    )
+                                text = when {
+                                    hasVideo && state.referenceDurationMs > 0L && state.referenceWidth > 0 && state.referenceHeight > 0 ->
+                                        stringResource(
+                                            R.string.reaction_video_meta_note,
+                                            FormatUtils.formatDurationShort(state.referenceDurationMs),
+                                            state.referenceWidth,
+                                            state.referenceHeight
+                                        )
+                                    hasVideo && state.referenceDurationMs > 0L ->
+                                        stringResource(
+                                            R.string.reaction_video_duration_note,
+                                            FormatUtils.formatDurationShort(state.referenceDurationMs)
+                                        )
+                                    else ->
+                                        stringResource(
+                                            R.string.reaction_max_duration_cap,
+                                            FormatUtils.formatDurationShort(state.maxDurationMs)
+                                        )
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -287,6 +297,72 @@ fun ReactionSetupView(
                                 )
                             }
                         }
+                    }
+                }
+            }
+
+            // Aspect Ratio Selector (Auto match reference video, 9:16, 16:9, 1:1, 4:5)
+            item {
+                val (outW, outH) = state.resolvedOutputSize
+                SetupSectionCard(title = stringResource(R.string.reaction_aspect_title)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        val ratioItems = listOf(
+                            ReactionAspectRatio.AUTO to R.string.reaction_aspect_auto,
+                            ReactionAspectRatio.RATIO_9_16 to R.string.reaction_aspect_9_16,
+                            ReactionAspectRatio.RATIO_16_9 to R.string.reaction_aspect_16_9,
+                            ReactionAspectRatio.RATIO_1_1 to R.string.reaction_aspect_1_1,
+                            ReactionAspectRatio.RATIO_4_5 to R.string.reaction_aspect_4_5
+                        )
+                        ratioItems.forEach { (ratio, labelRes) ->
+                            val selected = state.aspectRatio == ratio
+                            val previewRatio = ratio.resolveFloatRatio(
+                                state.referenceWidth,
+                                state.referenceHeight
+                            )
+                            val (boxW, boxH) = when {
+                                previewRatio > 1.2f -> 20.dp to 12.dp
+                                previewRatio < 0.75f -> 11.dp to 18.dp
+                                previewRatio < 0.95f -> 13.dp to 16.dp
+                                else -> 15.dp to 15.dp
+                            }
+                            FilterChip(
+                                selected = selected,
+                                onClick = { onSelectAspectRatio(ratio) },
+                                leadingIcon = {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(width = boxW, height = boxH)
+                                            .clip(RoundedCornerShape(3.dp))
+                                            .background(
+                                                if (selected) {
+                                                    MaterialTheme.colorScheme.primary
+                                                } else {
+                                                    MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+                                                }
+                                            )
+                                    )
+                                },
+                                label = { Text(stringResource(labelRes)) },
+                                modifier = Modifier.testTag("reaction_aspect_${ratio.name.lowercase()}")
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    ) {
+                        Text(
+                            text = "${state.resolution.label} · ${
+                                stringResource(R.string.reaction_output_size_badge, outW, outH)
+                            }",
+                            style = MonoBadgeTextStyle,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
                     }
                 }
             }
@@ -476,7 +552,11 @@ fun ReactionReviewView(
                         color = MaterialTheme.colorScheme.secondaryContainer
                     ) {
                         Text(
-                            text = state.resolution.label,
+                            text = if (state.exportedWidth > 0 && state.exportedHeight > 0) {
+                                "${state.exportedWidth}×${state.exportedHeight}"
+                            } else {
+                                state.resolution.label
+                            },
                             style = MonoBadgeTextStyle,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -485,15 +565,16 @@ fun ReactionReviewView(
                 }
             }
 
-            // Video Preview Player
+            // Video Preview Player sized to actual exported aspect ratio
             item {
+                val previewAspect = state.exportedAspectRatio.coerceIn(0.5625f, 1.9f)
                 Surface(
                     shape = RoundedCornerShape(22.dp),
                     color = Color.Black,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(9f / 14f)
+                        .aspectRatio(previewAspect)
                         .clip(RoundedCornerShape(22.dp))
                 ) {
                     if (file != null) {
